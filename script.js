@@ -1,4 +1,5 @@
-let myImages = ["img1.jpg",
+let myImages = [
+    "img1.jpg",
     "img2.jpg",
     "img3.jpg",
     "img4.jpg",
@@ -8,7 +9,22 @@ let myImages = ["img1.jpg",
     "img8.jpg",
     "img9.jpg",
     "img10.jpg",
-    "img11.jpg"];
+    "img11.jpg"
+];
+
+let descriptions = [
+    "tree",
+    "men",
+    "duck",
+    "mountain",
+    "street",
+    "dark clouds",
+    "clouds",
+    "tiger",
+    "see",
+    "bird",
+    "snow mountain"
+];
 
 let currentImageIndex = 0;
 
@@ -25,6 +41,7 @@ function getImageTemplate(index) {
     return `<img 
                 src="./assets/img/${myImages[index]}"
                 onclick="openLightbox(${index})"
+                alt="${descriptions[index]}"
             >`;
 }
 
@@ -45,20 +62,24 @@ function renderLightbox() {
     <div class="lightbox-container">
         <div class="heading-lightbox">
             <p>${myImages[currentImageIndex]}</p>
-            <img class="close-icon" src="./assets/img/close-icon.svg" alt="">
+            <img class="close-icon" src="./assets/img/close-icon.svg" alt="close icon">
         </div>
 
-        <img src="./assets/img/${myImages[currentImageIndex]}" onclick="event.stopPropagation()">
+        <img src="./assets/img/${myImages[currentImageIndex]}" onclick="event.stopPropagation()" alt="${descriptions[currentImageIndex]}">
 
         <div class="buttons">
             <button onclick="previousImage(event)">
-                <img class="img-button" src="./assets/img/left-arrow.svg" alt="">
+                <img class="img-button" src="./assets/img/left-arrow.svg" alt="previous Image">
             </button>
 
+            <p>${currentImageIndex+1}/11</p>
+
             <button onclick="nextImage(event)">
-                <img class="img-button" src="./assets/img/right-arrow.svg" alt="">
+                <img class="img-button" src="./assets/img/right-arrow.svg" alt="next Image">
             </button>
         <div>
+
+        
     <div>
         
       
